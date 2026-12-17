@@ -1,0 +1,70 @@
+{
+  "name": "terminal-viewer-plugin",
+  "displayName": "Command & Terminal Viewer",
+  "description": "Opens executed shell commands from the execution tree in a dedicated terminal drawer with output and re-run.",
+  "version": "1.0.0",
+  "publisher": "ostrojs",
+  "type": "commonjs",
+  "extensionKind": "plugins",
+  "main": "./extension.js",
+  "os": [
+    "darwin",
+    "win32",
+    "linux"
+  ],
+  "engines": {
+    "ostroCowork": "^5.0.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "dependencies": {
+    "coreTools": [
+      "run_command"
+    ],
+    "tools": [
+      "port_listener_inspector"
+    ]
+  },
+  "contributes": {
+    "drawer": "terminal-viewer",
+    "rightSection": true,
+    "launcher": {
+      "label": "Terminal",
+      "icon": "terminal",
+      "primary": true,
+      "command": "terminal-viewer.openCommand",
+      "defaultArgs": {
+        "command": "pwd",
+        "status": "completed"
+      }
+    },
+    "commands": [
+      "terminal-viewer.openCommand",
+      "terminal-viewer.rerunCommand"
+    ]
+  },
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "system_only",
+  "trustStatus": "verified_official",
+  "schemaVersion": "1.0",
+  "permissions": [
+    "shell",
+    "ui.drawer"
+  ],
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/terminal-viewer-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/terminal-viewer-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/terminal-viewer-plugin.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/terminal-viewer-plugin"
+  }
+}
